@@ -3202,7 +3202,7 @@ static PyObject* quick_predict(PyObject* self, PyObject *args)
 	tle_epoch=(double)DayNum(1,0,sat.year)+sat.refepoch;
 	if ((daynum<tle_epoch-365.0) || (daynum>tle_epoch+365.0))
 	{
-		sprintf(errbuff, "day number %.0f too far from tle epoch day %.0f\n", daynum, tle_epoch);
+		snprintf(errbuff, sizeof(errbuff), "day number %.0f too far from tle epoch day %.0f\n", daynum, tle_epoch);
 		PyErr_SetString(PredictException, errbuff);
 		goto cleanup_and_raise_exception;
 	}
